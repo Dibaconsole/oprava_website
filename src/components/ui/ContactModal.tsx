@@ -11,10 +11,10 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mpqeonvj';
 
 type Fields = { name: string; email: string; company: string; role: string; message: string };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
-type Props = { onClose: () => void };
+type Props = { onClose: () => void; initialMessage?: string };
 
-export default function ContactModal({ onClose }: Props) {
-  const [fields, setFields] = useState<Fields>({ name: '', email: '', company: '', role: '', message: '' });
+export default function ContactModal({ onClose, initialMessage = '' }: Props) {
+  const [fields, setFields] = useState<Fields>({ name: '', email: '', company: '', role: '', message: initialMessage });
   const [status, setStatus] = useState<Status>('idle');
   const [mounted, setMounted] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
