@@ -23,9 +23,8 @@ export default function ContactProvider({ children }: { children: React.ReactNod
   const closeContact = useCallback(() => setOpen(false), []);
 
   const openContact = useCallback((message?: string) => {
-    document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setPrefillMessage(message ?? '');
-    setTimeout(() => setOpen(true), 350);
+    setOpen(true);
   }, []);
 
   const contextValue = useMemo(() => ({ openContact }), [openContact]);

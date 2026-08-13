@@ -8,8 +8,8 @@ export default function CTA() {
   return (
     <section id="cta">
       <div className="wrap">
-        <Reveal><h2>Before performance breaks, see the friction.</h2></Reveal>
-        <Reveal><p>Oprava helps leaders identify the organizational drag slowing execution before it becomes financial underperformance.</p></Reveal>
+        <Reveal><h2>See execution friction before it becomes financial damage.</h2></Reveal>
+        <Reveal><p>Oprava helps CEOs, PE operating partners, and leadership teams detect hidden execution friction, estimate financial exposure, and prioritize action before value leaks away.</p></Reveal>
         <Reveal>
           <div className="cta-btns">
             <button className="btn btn-primary" style={{ padding: '15px 30px', fontSize: '15px' }} onClick={() => openContact()}>

@@ -43,11 +43,10 @@ export default function Hero() {
               Organizational Performance Intelligence
             </div>
             <h1>
-              Execution friction,<br />
-              <span className="accent">made visible.</span>
+              See execution friction before it becomes <span className="accent">financial damage.</span>
             </h1>
             <p className="hero-sub">
-              Oprava helps CEOs, PE operating partners, and leadership teams detect hidden organizational drag, quantify execution risk, and protect EBITDA before value leaks away.
+              Oprava helps CEOs, private equity operating partners, and leadership teams detect hidden organizational friction, quantify execution risk, and prioritize action before value leaks away.
             </p>
             <div className="hero-cta">
               <a href="#pilot" className="btn btn-primary">
@@ -56,7 +55,7 @@ export default function Hero() {
                   <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              <a href="#solution" className="btn btn-ghost">See How It Works</a>
+              <a href="#roi" className="btn btn-ghost">See ROI</a>
             </div>
             <div className="hero-cta-tour">
               <button className="btn btn-walkthrough" type="button" onClick={startTour}>
@@ -70,7 +69,7 @@ export default function Hero() {
             <div className="hero-metrics">
               <div className="hm"><div className="hm-val">74</div><div className="hm-lbl">Health Score</div></div>
               <div className="hm"><div className="hm-val amber">MOD</div><div className="hm-lbl">Friction Index</div></div>
-              <div className="hm"><div className="hm-val crit">$3.2M</div><div className="hm-lbl">EBITDA at Risk</div></div>
+              <div className="hm"><div className="hm-val crit">$3.2M</div><div className="hm-lbl">EBITDA at Risk (est.)</div></div>
               <div className="hm"><div className="hm-val">−18%</div><div className="hm-lbl">Decision Velocity</div></div>
             </div>
           </div>

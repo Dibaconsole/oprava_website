@@ -10,11 +10,12 @@ export default function Footer() {
             <div className="foot-brand">
               <Image
                 src="/assets/images/oprava_white_logo.png"
-                alt="Oprava Logo"
+                alt="Oprava"
                 width={120}
                 height={40}
                 className="logo-icon"
               />
+              <span className="foot-brand-name">Oprava</span>
             </div>
             <p className="foot-desc">Organizational Performance Intelligence. Execution friction, made visible.</p>
           </div>
@@ -24,18 +25,22 @@ export default function Footer() {
             <a href="#product">Product</a>
             <a href="#ontology">Architecture</a>
             <a href="#comparison">Why Oprava</a>
+            <a href="/organizational-health-ontology">Org Health Ontology</a>
           </div>
           <div className="foot-col">
             <h5>Solutions</h5>
             <a href="#usecases">Use Cases</a>
-            <a href="#pe">For PE Firms</a>
-            <a href="#pilot">Pilot Program</a>
+            <a href="#pe">For PE</a>
+            <a href="#pilot">Diagnostic</a>
+            <a href="/execution-friction-diagnostic">Friction Diagnostic</a>
+            <a href="/private-equity">PE Overview</a>
           </div>
           <div className="foot-col">
-            <h5>Company</h5>
-            <a href="#">Insights</a>
+            <h5>Pricing &amp; ROI</h5>
+            <a href="#roi">ROI Framework</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#resources">Resources</a>
             <a href="mailto:hello@oprava.com">Contact</a>
-            <a href="#pilot">Request a Pilot</a>
           </div>
         </div>
         <div className="foot-bot">

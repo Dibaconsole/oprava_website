@@ -24,7 +24,7 @@ export default function Nav() {
           <div className="logo-txt">
             <Image
               src="/assets/images/oprava_logo.png"
-              alt="Oprava Logo"
+              alt="Oprava: Organizational Performance Intelligence"
               width={120}
               height={40}
               className="logo-icon"
@@ -44,7 +44,7 @@ export default function Nav() {
             close();
             startTour();
           }}>Tour</button>
-          <a href="#pilot" className="nav-btn" onClick={close}>Run a Diagnostic</a>
+          <a href="#pilot" className="nav-btn" onClick={close}>Run Diagnostic</a>
         </div>
 
         {/* Hamburger */}
