@@ -43,7 +43,7 @@ export default function Home() {
             <CredStrip />
             <HowWorks />
             <ROI />
-            <Pricing />
+            {/* <Pricing /> */}
             <Resources />
             <Pilot />
             <CTA />
