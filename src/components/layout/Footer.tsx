@@ -38,7 +38,7 @@ export default function Footer() {
           <div className="foot-col">
             <h5>Pricing &amp; ROI</h5>
             <a href="#roi">ROI Framework</a>
-            <a href="#pricing">Pricing</a>
+            {/* <a href="#pricing">Pricing</a> */}
             <a href="#resources">Resources</a>
             <a href="mailto:hello@oprava.com">Contact</a>
           </div>

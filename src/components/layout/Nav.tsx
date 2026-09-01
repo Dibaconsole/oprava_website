@@ -37,7 +37,7 @@ export default function Nav() {
           <a href="#solution" onClick={close}>Platform</a>
           <a href="#product" onClick={close}>Product</a>
           <a href="#roi" onClick={close}>ROI</a>
-          <a href="#pricing" onClick={close}>Pricing</a>
+          {/* <a href="#pricing" onClick={close}>Pricing</a> */}
           <a href="#pe" onClick={close}>For PE</a>
           <a href="#ontology" onClick={close}>Architecture</a>
           <button className="nav-tour-btn" onClick={() => {
