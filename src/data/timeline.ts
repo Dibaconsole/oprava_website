@@ -1,0 +1,6 @@
+export type Status = 'ok' | 'watch' | 'crit';
+
+/** [track, status per quarter, 1 when it is the financial track] */
+export const TRACKS: [string, Status[], number?][] = [['Leadership decisions',['ok','ok','watch','watch','crit','crit']],['Strategic priorities',['ok','watch','watch','crit','crit','crit']],['Workforce stability',['ok','ok','watch','crit','crit','watch']],['Organizational alignment',['ok','watch','watch','watch','crit','crit']],['Operational dependencies',['ok','ok','watch','crit','crit','crit']],['Execution performance',['ok','ok','ok','watch','crit','crit']],['Financial outcomes',['ok','ok','ok','ok','watch','crit'],1]];
+
+export const NOTES: string[] = ['Quarter 1. Plans are set and every indicator looks stable. Financial reporting agrees.','Quarter 2. Two initiatives compete for the same leaders, and priorities start to blur. Nothing shows in the numbers.','Quarter 3. Decisions escalate to the CEO and a key operations role goes unfilled. Leading signals turn amber.','Quarter 4. Attrition rises in a critical function and a dependency between two programs slips.','Quarter 5. Execution falls behind plan. Financial results show the first variance, explained as timing.','Quarter 6. The shortfall reaches EBITDA. The conditions behind it were visible quarters earlier.'];
