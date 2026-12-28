@@ -1,5 +1,5 @@
 /**
- * Staging mode: shows the "not for publication" banner and the planned routes,
+ * Staging mode: shows the planned routes in the menu and footer,
  * and asks search engines not to index the site.
  * Set to false once the content and capability claims are approved for publication.
  */

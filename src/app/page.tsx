@@ -12,7 +12,6 @@ import FinancialImpact from '@/src/components/sections/FinancialImpact';
 import Memo from '@/src/components/sections/Memo';
 import Trust from '@/src/components/sections/Trust';
 import Closing from '@/src/components/sections/Closing';
-import { STAGING } from '@/src/lib/site';
 
 export default function Home() {
   return (
@@ -32,11 +31,6 @@ export default function Home() {
         <Closing />
       </main>
       <Footer />
-      {STAGING && (
-        <div className="stage" role="note">
-          Staging preview · illustrative data · capability claims pending verification · not for publication
-        </div>
-      )}
     </DemoProvider>
   );
 }

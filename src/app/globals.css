@@ -34,8 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
 .arrow{width:14px;height:14px}
 
-/* staging + progress */
-.stage{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--gold);color:#0B0D12;font-size:12.5px;text-align:center;padding:6px 12px;font-weight:500}
+/* progress */
 .prog{position:fixed;top:0;left:0;height:2px;background:var(--accent-line);z-index:80;width:0}
 
 /* header */
