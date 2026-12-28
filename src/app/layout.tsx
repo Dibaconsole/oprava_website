@@ -1,12 +1,30 @@
-import type { Metadata } from 'next';
-import { STAGING } from '../lib/site';
+import type { Metadata, Viewport } from 'next';
+import { SITE_URL, STAGING } from '../lib/site';
 import './globals.css';
 
+const TITLE = 'Oprava · Execution Intelligence';
+const DESCRIPTION = 'See the organizational risks, strategic dependencies and operational friction that financial performance alone cannot reveal.';
+
 export const metadata: Metadata = {
-  title: 'Oprava · Execution Intelligence',
-  description: 'See the organizational risks, strategic dependencies and operational friction that financial performance alone cannot reveal.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: 'Oprava',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Oprava',
+    locale: 'en_US',
+    url: '/',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/og-oprava.png', width: 1200, height: 630, type: 'image/png', alt: 'Oprava. Clarity Before Consequence.' }],
+  },
+  twitter: { card: 'summary_large_image' },
   ...(STAGING && { robots: { index: false, follow: false } }),
 };
+
+export const viewport: Viewport = { themeColor: '#0B0D12' };
 
 // Applies the saved theme before first paint, to avoid a flash.
 const THEME_SCRIPT = "try{var s=localStorage.getItem('oprava-theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}";
