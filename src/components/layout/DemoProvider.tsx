@@ -1,22 +1,7 @@
 'use client';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { FORM_ENDPOINT } from '@/src/lib/site';
+import { EXTRA, FREE_MAIL, HONEYPOT, OBJECTIVES, ORG_TYPES, type Objective, type OrgType } from '@/src/lib/demoRequest';
 
-const ORG_TYPES = ['Private equity firm', 'Portfolio company', 'Enterprise', 'Fund manager', 'Fund-of-funds', 'Institutional investor'] as const;
-export type OrgType = typeof ORG_TYPES[number];
-
-const OBJECTIVES = ['Portfolio-wide execution visibility', 'Value creation monitoring', 'Organizational due diligence', 'Transformation readiness', 'Fund manager oversight', 'Security review', 'Other'] as const;
-export type Objective = typeof OBJECTIVES[number];
-
-/** Extra question asked for some organization types */
-const EXTRA: Partial<Record<OrgType, { label: string; type: 'number' | 'text' }>> = {
-  'Private equity firm': { label: 'Number of portfolio companies', type: 'number' },
-  'Fund manager': { label: 'Portfolio oversight requirements', type: 'text' },
-  'Fund-of-funds': { label: 'Number of fund managers', type: 'number' },
-  Enterprise: { label: 'Organization size (employees)', type: 'number' },
-};
-
-const FREE_MAIL = /@(gmail|yahoo|hotmail|outlook|icloud)\./i;
 
 export type DemoPrefill = { type?: OrgType; objective?: Objective };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -76,9 +61,9 @@ export default function DemoProvider({ children }: { children: React.ReactNode }
     const data = Object.fromEntries([...new FormData(form)].filter(([, v]) => v !== ''));
     setStatus('sending');
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const res = await fetch('/api/demo', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -102,6 +87,7 @@ export default function DemoProvider({ children }: { children: React.ReactNode }
           <button className="x" type="button" aria-label="Close" onClick={close}>×</button>
           <h3 id="h-demo">Request a demo</h3>
           <p style={{ color: '#4B5563', marginTop: 8 }}>Tell us about your organization and we will tailor the demonstration to it.</p>
+          <input className="sr-only" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="fg">
             <div><label htmlFor="f1">First name</label><input id="f1" name="firstName" autoComplete="given-name" required /></div>
             <div><label htmlFor="f2">Last name</label><input id="f2" name="lastName" autoComplete="family-name" required /></div>
@@ -123,7 +109,7 @@ export default function DemoProvider({ children }: { children: React.ReactNode }
             {extra && (
               <div className="full" key={orgType}>
                 <label htmlFor="f10">{extra.label} (optional)</label>
-                <input id="f10" name={extra.label} type={extra.type} {...(extra.type === 'number' && { min: 0, inputMode: 'numeric' as const })} />
+                <input id="f10" name="extra" maxLength={200} type={extra.type} {...(extra.type === 'number' && { min: 0, inputMode: 'numeric' as const })} />
               </div>
             )}
             <div className="full">
@@ -133,7 +119,7 @@ export default function DemoProvider({ children }: { children: React.ReactNode }
                 {OBJECTIVES.map((o) => <option key={o}>{o}</option>)}
               </select>
             </div>
-            <div className="full"><label htmlFor="f9">Message (optional)</label><textarea id="f9" name="message" /></div>
+            <div className="full"><label htmlFor="f9">Message (optional)</label><textarea id="f9" name="message" maxLength={5000} /></div>
           </div>
           <button className="btn dark" type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send request'}

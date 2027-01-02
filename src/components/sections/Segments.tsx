@@ -5,7 +5,7 @@ import DemoButton from '../ui/DemoButton';
 import Reveal from '../ui/Reveal';
 import StructureDiagram from '../ui/StructureDiagram';
 import { onTabKey } from '../ui/tabs';
-import type { OrgType } from '../layout/DemoProvider';
+import type { OrgType } from '@/src/lib/demoRequest';
 
 const ORG_TYPE: Record<SegmentKey, OrgType> = {
   pe: 'Private equity firm', company: 'Portfolio company', enterprise: 'Enterprise',
